@@ -25,14 +25,14 @@ INSERT INTO books (isbn, title, author_id, genre, publish_year, total_copies, av
     ('978-985-001-444-3', 'Идиот', (SELECT id FROM authors WHERE full_name = 'Достоевский Фёдор Михайлович'), 'Классика', 2020, 1, 0);
 
 INSERT INTO readers (full_name, card_number, student_group, phone, registered_at) VALUES
-    ('Иванов Иван Иванович', '20260001', '10501124', '+375291234567', DATEADD(DAY, -200, CURRENT_DATE)),
-    ('Петрова Анна Сергеевна', '20260002', '10501124', '+375297654321', DATEADD(DAY, -190, CURRENT_DATE)),
-    ('Сидоров Павел Олегович', '20260003', '10501224', '+375441112233', DATEADD(DAY, -180, CURRENT_DATE)),
-    ('Козлова Мария Андреевна', '20260004', '10501224', '+375333334455', DATEADD(DAY, -170, CURRENT_DATE)),
+    ('Иванов Иван Иванович', '20260001', '10701124', '+375291234567', DATEADD(DAY, -200, CURRENT_DATE)),
+    ('Петрова Анна Сергеевна', '20260002', '10701124', '+375297654321', DATEADD(DAY, -190, CURRENT_DATE)),
+    ('Сидоров Павел Олегович', '20260003', '10701224', '+375441112233', DATEADD(DAY, -180, CURRENT_DATE)),
+    ('Козлова Мария Андреевна', '20260004', '10701224', '+375333334455', DATEADD(DAY, -170, CURRENT_DATE)),
     ('Новиков Дмитрий Игоревич', '20260005', '10702324', '+375255556677', DATEADD(DAY, -160, CURRENT_DATE)),
     ('Морозова Елена Викторовна', '20260006', '10702324', '+375291119988', DATEADD(DAY, -150, CURRENT_DATE)),
-    ('Волков Артём Сергеевич', '20260007', '10501124', '+375447778899', DATEADD(DAY, -140, CURRENT_DATE)),
-    ('Лебедев Никита Павлович', '20260008', '10501324', '+375292223344', DATEADD(DAY, -130, CURRENT_DATE));
+    ('Волков Артём Сергеевич', '20260007', '10701124', '+375447778899', DATEADD(DAY, -140, CURRENT_DATE)),
+    ('Лебедев Никита Павлович', '20260008', '10701324', '+375292223344', DATEADD(DAY, -130, CURRENT_DATE));
 
 INSERT INTO loans (book_id, reader_id, issued_by, issue_date, due_date, return_date, status, fine) VALUES
     ((SELECT id FROM books WHERE isbn = '978-985-001-037-7'), (SELECT id FROM readers WHERE card_number = '20260001'), (SELECT id FROM users WHERE username = 'librarian'), DATEADD(DAY, -3, CURRENT_DATE), DATEADD(DAY, 11, CURRENT_DATE), NULL, 'ISSUED', 0.00),
