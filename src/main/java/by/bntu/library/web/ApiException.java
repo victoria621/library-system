@@ -1,0 +1,16 @@
+package by.bntu.library.web;
+
+/** Ошибка маршрутизации HTTP (неизвестный путь, неподдерживаемый метод). */
+final class ApiException extends RuntimeException {
+
+    private final int status;
+
+    ApiException(int status, String message) {
+        super(message);
+        this.status = status;
+    }
+
+    int status() {
+        return status;
+    }
+}
